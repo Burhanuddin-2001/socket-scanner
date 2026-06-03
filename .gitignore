@@ -1,0 +1,10 @@
+# PyInstaller generated folders
+build/
+dist/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# old readme ideas
+Readme!.txt
