@@ -1,6 +1,7 @@
 import socket
 import selectors
 import heapq
+import itertools
 import time
 import sys
 import ipaddress
@@ -13,7 +14,7 @@ def ports_input(port)-> list[int]:
 
         print(f"{"*"*10} Select the Mode {"*"*10}")
         print("1. Scan for well-known ports Port 1 to Port 1023")
-        print("2. Scan for all ports Technically present Port 1 to Port 65536")
+        print("2. Scan for all ports Technically present Port 1 to Port 65535")
         mode=input("Enter your Choice: ")
         if mode.isdigit() and int(mode)==1:
 
@@ -21,7 +22,7 @@ def ports_input(port)-> list[int]:
             return list(range(1,1024))
         
         if mode.isdigit() and int(mode)==2:
-            #Scan for all 65,536 ports
+            #scan for all 65,535 ports
             return list(range(1,65536)) #0 is a reserved port, 1-65535
         
         else:
@@ -35,7 +36,7 @@ def ports_input(port)-> list[int]:
 
         #range support 
         if '-' in part:
-            start,end=part.split('-')
+            start,end=part.split('-',1)
 
             if not (start.isdigit() and end.isdigit()):
                 raise ValueError(f"Invalid range {part}")
@@ -45,12 +46,19 @@ def ports_input(port)-> list[int]:
 
             if start>end:
                 raise ValueError(f"Invalid range {part}")
-            
+
+            #This will catch OverflowError above 65535, and port 0 which is reserved raised by connect_ex()
+            if start<1 or end>65535:
+                raise ValueError(f"Port out of range 1-65535: {part}")
+
             result.update(range(start,end+1))
         else:
             if not part.isdigit():
-                raise ValueError(f"Invalid part: {part} ")
-            
+                raise ValueError(f"Invalid part: {part!r}")
+
+            if not 1<=int(part)<=65535:
+                raise ValueError(f"Port out of range 1-65535: {part}")
+
             result.add(int(part))
     
     return sorted(result)
@@ -59,6 +67,8 @@ class TargetScanner:
 
     def __init__(self,ip):
         self.ip=ip
+        #Picking right version using provided ip. Solving default AF_INET and 'getaddrinfo' error
+        self.family=socket.AF_INET6 if ipaddress.ip_address(ip).version==6 else socket.AF_INET
         self.sel=selectors.DefaultSelector() #instantiating selectors object
 
     def __enter__(self):
@@ -72,7 +82,7 @@ class TargetScanner:
         self.port=port
 
         #create a socket
-        with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as s:
+        with socket.socket(self.family,socket.SOCK_STREAM) as s:
 
             #Set a timeout for firewall
             s.settimeout(1.5)
@@ -85,74 +95,96 @@ class TargetScanner:
             else:
                 return False
 
-    def run_async_scan(self,port_list, batch_size=400):
+    def run_async_scan(self,port_list, batch_size=400, fast_refusal=False):
 
-        #to solve the hardlimit of windows select module of 512 we are processing ports in batches.
-        for i in range(0, len(port_list), batch_size):
-            batch = port_list[i:i + batch_size]
+        #closed = the host answered with an error (e.g. RST)
+        #filtered = no answer before the deadline
+        counts={"open":0,"closed":0,"filtered":0}
 
-            #min-heap to track expiring sockets
-            min_heap=[]
+        #Using sliding window because select() on Windows takes at most 512 (hardlimit).
+        #a new port starts as soon as any socket ends, which fixes the bug from before holding the entire batch just for one slow port.
+        pending=iter(port_list)
 
-            #run through the port list one by one
-            for port in batch:
+        #min-heap to track expiring sockets
+        min_heap=[]
 
-                #create a specific socket for the port communication
-                sock=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+        #tie-breaker: with equal deadlines heapq would compare two sockets and raise TypeError
+        counter=itertools.count()
 
-                #set the socket to non-blocking set
-                sock.setblocking(False)
+        def start_next():
+            port=next(pending,None)
+            if port is None:
+                return False
 
-                #call the connection to the port in hand
-                return_os_code=sock.connect_ex((self.ip,port))
+            #create a specific socket for the port communication
+            sock=socket.socket(self.family,socket.SOCK_STREAM)
 
-                #register the socket we created above
-                self.sel.register(sock,selectors.EVENT_WRITE,data={"Port":port,"Start Time":time.time()})
+            #Windows retries the SYN after an RST for about 2 s; 
+            #ws2ipdef.h value 9 selects TCP_NOSYNRETRIES and TCP/IP stack to disable all SYN retransmissions.
+            #Trade-off: now a SYN lost on the network is also lost.
+            if fast_refusal and sys.platform=="win32":
+                sock.setsockopt(socket.IPPROTO_TCP,9,1)
 
-                details_socket=(time.time()+7.5,sock)
-                heapq.heappush(min_heap,details_socket)
+            #set the socket to non-blocking set
+            sock.setblocking(False)
 
-            while self.sel.get_map():
-                #sleep for shortest time
-                if min_heap:
-                    shortest_time,socket_current=min_heap[0]
-                else:
-                    break
+            #call the connection to the port in hand
+            sock.connect_ex((self.ip,port))
 
-                wait_time=max(0,shortest_time-time.time())
+            #register the socket we created above
+            self.sel.register(sock,selectors.EVENT_WRITE,data={"Port":port})
 
-                #run an event loop to catch any development from any socket call
-                events=self.sel.select(timeout=wait_time)
+            #monotonic: added for benchmarking
+            heapq.heappush(min_heap,(time.monotonic()+7.5,next(counter),sock))
+            return True
 
-                for key,mask in events:
+        #fill the window
+        while len(self.sel.get_map())<batch_size and start_next():
+            pass
 
-                    #check which OS level error code is returned, 0 = success, everythings else means the connection failed
-                    try:
-                        error= key.fileobj.getsockopt(socket.SOL_SOCKET,socket.SO_ERROR)
+        while self.sel.get_map():
+            #sleep for shortest time (the loop below keeps a live socket at the top of the heap)
+            wait_time=max(0,min_heap[0][0]-time.monotonic())
 
-                        if error == 0:
-                            print(f"Port {key.data['Port']} is Open.")
-                        # else:
-                        #     print(f"Port {key.data['Port']} is Close.")
-                
-                    finally:
-                        self.sel.unregister(key.fileobj)
-                        key.fileobj.close()
+            #run an event loop to catch any development from any socket call
+            events=self.sel.select(timeout=wait_time)
 
-                while min_heap:
-                    deadline, sock = heapq.heappop(min_heap)
+            for key,mask in events:
 
-                    if sock.fileno() == -1:
-                        continue  # already handled earlier
+                #check which OS level error code is returned, 0 = success, everythings else means the connection failed
+                try:
+                    error= key.fileobj.getsockopt(socket.SOL_SOCKET,socket.SO_ERROR)
 
-                    if deadline > time.time():
-                        # not expired yet → put it back and stop
-                        heapq.heappush(min_heap, (deadline, sock))
-                        break
+                    if error == 0:
+                        counts["open"]+=1
+                        print(f"Port {key.data['Port']} is Open.")
+                    else:
+                        counts["closed"]+=1
 
-                    # expired and still active → kill it
-                    self.sel.unregister(sock)
-                    sock.close()
+                finally:
+                    self.sel.unregister(key.fileobj)
+                    key.fileobj.close()
+
+                start_next()
+
+            while min_heap:
+                deadline, seq, sock = min_heap[0]
+
+                if sock.fileno() == -1:
+                    heapq.heappop(min_heap)
+                    continue  # already handled earlier
+
+                if deadline > time.monotonic():
+                    break  # not expired yet
+
+                # expired and still active → kill it
+                heapq.heappop(min_heap)
+                counts["filtered"]+=1
+                self.sel.unregister(sock)
+                sock.close()
+                start_next()
+
+        print(f"Summary: open={counts['open']} closed={counts['closed']} filtered={counts['filtered']}")
 
 if __name__=="__main__":
 
@@ -168,14 +200,23 @@ if __name__=="__main__":
 
 
         port=input("Enter the port(s) to scan: ")
-        ports=ports_input(port)
+        try:
+            ports=ports_input(port)
+        except ValueError as e:
+            print(f"[ERROR] {e}")
+            input("Press ENTER to exit....")
+            sys.exit(1)
+
+        fast=False
+        if sys.platform=="win32":
+            fast=input("Fast refusal (no SYN retry after RST, can miss ports on lossy networks) y/n [n]: ").strip().lower()=="y"
 
         print(f"\nScanning {ip} — {len(ports)} port(s)...\n")
         #create an object
         ts=TargetScanner(ip)
 
         #calling the async scan function
-        ts.run_async_scan(ports)
+        ts.run_async_scan(ports, fast_refusal=fast)
 
         input("\nScan complete. Press Enter to exit...")  # ← keeps window open
 
