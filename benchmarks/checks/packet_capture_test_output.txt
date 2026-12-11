@@ -1,0 +1,6 @@
+{"option": null, "rep": 1, "local_port": 61473, "seconds": 2.04, "so_error": 10061}
+{"option": null, "rep": 2, "local_port": 61475, "seconds": 2.03, "so_error": 10061}
+{"option": null, "rep": 3, "local_port": 61477, "seconds": 2.018, "so_error": 10061}
+{"option": 9, "rep": 1, "local_port": 61479, "seconds": 0.007, "so_error": 10061}
+{"option": 9, "rep": 2, "local_port": 61480, "seconds": 0.003, "so_error": 10061}
+{"option": 9, "rep": 3, "local_port": 61482, "seconds": 0.003, "so_error": 10061}

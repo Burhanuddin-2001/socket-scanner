@@ -1,0 +1,8 @@
+conn 0: SO_ERROR=0 after 0.00s
+conn 1: SO_ERROR=10061 after 2.03s
+conn 3: SO_ERROR=10061 after 2.03s
+conn 7: SO_ERROR=10061 after 2.03s
+conn 5: SO_ERROR=10061 after 2.03s
+conn 4: SO_ERROR=10061 after 2.03s
+conn 6: SO_ERROR=10061 after 2.03s
+conn 2: SO_ERROR=10061 after 2.03s

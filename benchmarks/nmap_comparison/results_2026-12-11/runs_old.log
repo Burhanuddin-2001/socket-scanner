@@ -1,0 +1,11 @@
+old_lo1 start=11:46:25 cpu_before=9.9% target=127.0.0.1 wall=448.8s peakMB=15.2 states={'open': 28, 'filtered': 9972} known_found=25/25 other_open=[135, 445, 5040]
+old_lan1 start=11:54:00 cpu_before=66.5% target=192.168.0.140 wall=607.9s peakMB=15.2 states={'open': 2, 'filtered': 9998} known_found=2/2 other_open=[]
+old_lo2 start=12:04:14 cpu_before=8.3% target=127.0.0.1 wall=458.6s peakMB=15.3 states={'open': 28, 'filtered': 9972} known_found=25/25 other_open=[135, 445, 5040]
+old_lan2 start=12:11:59 cpu_before=0.8% target=192.168.0.140 wall=793.4s peakMB=15.1 states={'open': 2, 'filtered': 9998} known_found=2/2 other_open=[]
+old_lo3 start=12:25:18 cpu_before=3.3% target=127.0.0.1 wall=454.8s peakMB=15.3 states={'open': 28, 'filtered': 9972} known_found=25/25 other_open=[135, 445, 5040]
+old_lan3 start=12:32:59 cpu_before=4.7% target=192.168.0.140 wall=481.9s peakMB=15.3 states={'open': 2, 'filtered': 9998} known_found=2/2 other_open=[]
+old_lo4 start=12:41:07 cpu_before=4.5% target=127.0.0.1 wall=454.0s peakMB=15.2 states={'open': 28, 'filtered': 9972} known_found=25/25 other_open=[135, 445, 5040]
+old_lan4 start=12:48:48 cpu_before=2.1% target=192.168.0.140 wall=814.1s peakMB=15.2 states={'open': 2, 'filtered': 9998} known_found=2/2 other_open=[]
+old_lo5 start=13:02:28 cpu_before=4.0% target=127.0.0.1 wall=455.7s peakMB=15.1 states={'open': 28, 'filtered': 9972} known_found=25/25 other_open=[135, 445, 5040]
+old_lan5 start=13:10:10 cpu_before=1.4% target=192.168.0.140 STOPPED by 30-min watchdog
+OLD PHASE FINISHED

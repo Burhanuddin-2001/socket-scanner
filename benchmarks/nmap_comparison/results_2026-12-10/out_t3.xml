@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///C:/Program Files (x86)/Nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.80 scan initiated Thu Dec 10 23:44:01 2026 as: &quot;C:\\Program Files (x86)\\Nmap\\nmap.exe&quot; -sT -Pn -n -p1-10000 -&#45;reason -oX out_t3.xml 127.0.0.1 -->
+<nmaprun scanner="nmap" args="&quot;C:\\Program Files (x86)\\Nmap\\nmap.exe&quot; -sT -Pn -n -p1-10000 -&#45;reason -oX out_t3.xml 127.0.0.1" start="1796926441" startstr="Thu Dec 10 23:44:01 2026" version="7.80" xmloutputversion="1.04">
+<scaninfo type="connect" protocol="tcp" numservices="10000" services="1-10000"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1796926441" endtime="1796926895"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="127.0.0.1" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="filtered" count="9972">
+<extrareasons reason="no-responses" count="9971"/>
+<extrareasons reason="admin-prohibited" count="1"/>
+</extraports>
+<port protocol="tcp" portid="135"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="msrpc" method="table" conf="3"/></port>
+<port protocol="tcp" portid="445"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="microsoft-ds" method="table" conf="3"/></port>
+<port protocol="tcp" portid="1066"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="fpo-fns" method="table" conf="3"/></port>
+<port protocol="tcp" portid="1213"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="mpc-lifenet" method="table" conf="3"/></port>
+<port protocol="tcp" portid="2347"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="redstorm_find" method="table" conf="3"/></port>
+<port protocol="tcp" portid="2631"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="sitaradir" method="table" conf="3"/></port>
+<port protocol="tcp" portid="2706"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="ncdmirroring" method="table" conf="3"/></port>
+<port protocol="tcp" portid="2839"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="nmsigport" method="table" conf="3"/></port>
+<port protocol="tcp" portid="2976"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="cns-srv-port" method="table" conf="3"/></port>
+<port protocol="tcp" portid="4469"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+<port protocol="tcp" portid="4683"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="spike" method="table" conf="3"/></port>
+<port protocol="tcp" portid="4956"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+<port protocol="tcp" portid="5040"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="unknown" method="table" conf="3"/></port>
+<port protocol="tcp" portid="5145"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="rmonitor_secure" method="table" conf="3"/></port>
+<port protocol="tcp" portid="5731"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+<port protocol="tcp" portid="6173"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+<port protocol="tcp" portid="6259"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="unknown" method="table" conf="3"/></port>
+<port protocol="tcp" portid="6721"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+<port protocol="tcp" portid="6868"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="acctopus-cc" method="table" conf="3"/></port>
+<port protocol="tcp" portid="7533"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+<port protocol="tcp" portid="7916"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+<port protocol="tcp" portid="8251"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+<port protocol="tcp" portid="8392"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+<port protocol="tcp" portid="9057"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+<port protocol="tcp" portid="9067"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+<port protocol="tcp" portid="9258"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+<port protocol="tcp" portid="9410"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+<port protocol="tcp" portid="10000"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="snet-sensor-mgmt" method="table" conf="3"/></port>
+</ports>
+<times srtt="42" rttvar="85" to="100000"/>
+</host>
+<runstats><finished time="1796926895" timestr="Thu Dec 10 23:51:35 2026" elapsed="453.44" summary="Nmap done at Thu Dec 10 23:51:35 2026; 1 IP address (1 host up) scanned in 453.44 seconds" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

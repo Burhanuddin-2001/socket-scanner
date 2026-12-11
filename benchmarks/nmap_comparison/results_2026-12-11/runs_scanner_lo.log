@@ -1,0 +1,5 @@
+scan_lo1 start=13:58:42 cpu_before=5.5% target=127.0.0.1 fast=y wall=0.88s peakMB=14.7 Summary: open=28 closed=9972 filtered=0 known_found=25/25 other_open=[135, 445, 5040]
+scan_lo2 start=13:58:49 cpu_before=3.0% target=127.0.0.1 fast=y wall=0.89s peakMB=15.0 Summary: open=28 closed=9972 filtered=0 known_found=25/25 other_open=[135, 445, 5040]
+scan_lo3 start=13:58:56 cpu_before=2.4% target=127.0.0.1 fast=y wall=0.88s peakMB=14.7 Summary: open=28 closed=9972 filtered=0 known_found=25/25 other_open=[135, 445, 5040]
+scan_lo4 start=13:59:03 cpu_before=5.3% target=127.0.0.1 fast=y wall=0.88s peakMB=14.7 Summary: open=28 closed=9972 filtered=0 known_found=25/25 other_open=[135, 445, 5040]
+scan_lo5 start=13:59:10 cpu_before=2.6% target=127.0.0.1 fast=y wall=0.88s peakMB=15.0 Summary: open=28 closed=9972 filtered=0 known_found=25/25 other_open=[135, 445, 5040]

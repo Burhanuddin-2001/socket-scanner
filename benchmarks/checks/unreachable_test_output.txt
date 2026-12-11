@@ -1,0 +1,1 @@
+192.168.0.250:80 connect_ex=10035 answered=True after 21.04s SO_ERROR=10060

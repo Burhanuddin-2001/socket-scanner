@@ -1,0 +1,22 @@
+===== 3.12 =====
+python 3.12.10
+time.time resolution 0.015625
+[50 closed ports on 127.0.0.1] EXCEPTION TypeError: '<' not supported between instances of 'socket' and 'socket' | 0.00s | stdout: 
+[IPv6 ::1] EXCEPTION gaierror: [Errno 11001] getaddrinfo failed | 0.01s | stdout: 
+[ports_input('70000')] OK | 0.00s | stdout: [70000]
+[scan port 70000] EXCEPTION OverflowError: connect_ex(): port must be 0-65535. | 0.00s | stdout: 
+[ports_input('80,')] EXCEPTION ValueError: Invalid part:   | 0.00s | stdout: 
+[select() with 512 sockets] OK | 0.02s | stdout: 
+[select() with 513 sockets] EXCEPTION ValueError: too many file descriptors in select() | 0.01s | stdout: 
+[closed-port latency] OK | 2.03s | stdout: closed port answered after 2.029s, SO_ERROR=10061
+===== 3.14 =====
+python 3.14.7
+time.time resolution 1e-07
+[50 closed ports on 127.0.0.1] OK | 2.06s | stdout: 
+[IPv6 ::1] EXCEPTION gaierror: [Errno 11001] getaddrinfo failed | 0.01s | stdout: 
+[ports_input('70000')] OK | 0.00s | stdout: [70000]
+[scan port 70000] EXCEPTION OverflowError: connect_ex(): port must be 0-65535. | 0.00s | stdout: 
+[ports_input('80,')] EXCEPTION ValueError: Invalid part:   | 0.00s | stdout: 
+[select() with 512 sockets] OK | 0.03s | stdout: 
+[select() with 513 sockets] EXCEPTION ValueError: too many file descriptors in select() | 0.03s | stdout: 
+[closed-port latency] OK | 2.02s | stdout: closed port answered after 2.021s, SO_ERROR=10061

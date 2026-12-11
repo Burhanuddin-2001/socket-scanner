@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-12-10T10:49:13+05:30",
+  "os": "Windows-11-10.0.26300-SP0",
+  "windows_build": 26300,
+  "cpu": "Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz",
+  "cores_physical": 4,
+  "cores_logical": 8,
+  "ram_gb": 7.83,
+  "python_scans": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "python_harness": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "psutil": "7.2.2",
+  "power_plugged": true
+}

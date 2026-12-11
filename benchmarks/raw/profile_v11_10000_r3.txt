@@ -1,0 +1,28 @@
+         347531 function calls (347130 primitive calls) in 51.092 seconds
+
+   Ordered by: internal time
+   List reduced from 39 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      463   49.674    0.107   49.674    0.107 {built-in method select.select}
+    10000    0.678    0.000    0.678    0.000 {method 'connect_ex' of '_socket.socket' objects}
+    10000    0.213    0.000    0.213    0.000 C:\Users\<user>\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:224(__init__)
+    10000    0.136    0.000    0.136    0.000 {function socket.close at 0x000001F19D0559B0}
+    10400    0.063    0.000    1.074    0.000 <workdir>\socket-scanner-v1.1\Target_scanner.py:114(start_next)
+        1    0.051    0.051   51.092   51.092 <workdir>\socket-scanner-v1.1\Target_scanner.py:98(run_async_scan)
+    10000    0.032    0.000    0.032    0.000 {method 'getsockopt' of '_socket.socket' objects}
+    10000    0.027    0.000    0.062    0.000 C:\Users\<user>\AppData\Local\Python\pythoncore-3.14-64\Lib\selectors.py:238(register)
+      463    0.025    0.000   49.711    0.107 C:\Users\<user>\AppData\Local\Python\pythoncore-3.14-64\Lib\selectors.py:310(select)
+    10000    0.021    0.000    0.086    0.000 C:\Users\<user>\AppData\Local\Python\pythoncore-3.14-64\Lib\selectors.py:289(register)
+    20000    0.020    0.000    0.033    0.000 C:\Users\<user>\AppData\Local\Python\pythoncore-3.14-64\Lib\selectors.py:21(_fileobj_to_fd)
+    10000    0.019    0.000    0.062    0.000 C:\Users\<user>\AppData\Local\Python\pythoncore-3.14-64\Lib\selectors.py:297(unregister)
+    10000    0.018    0.000    0.018    0.000 {method 'setblocking' of '_socket.socket' objects}
+    20000    0.011    0.000    0.044    0.000 C:\Users\<user>\AppData\Local\Python\pythoncore-3.14-64\Lib\selectors.py:219(_fileobj_lookup)
+    10000    0.010    0.000    0.036    0.000 C:\Users\<user>\AppData\Local\Python\pythoncore-3.14-64\Lib\selectors.py:251(unregister)
+    30462    0.008    0.000    0.008    0.000 {method 'fileno' of '_socket.socket' objects}
+    10000    0.008    0.000    0.151    0.000 C:\Users\<user>\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py:507(close)
+    10000    0.007    0.000    0.007    0.000 {built-in method _heapq.heappop}
+    20000    0.007    0.000    0.007    0.000 {built-in method builtins.isinstance}
+    20400    0.007    0.000    0.007    0.000 {built-in method builtins.next}
+
+

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///C:/Program Files (x86)/Nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.80 scan initiated Fri Dec 11 00:53:40 2026 as: &quot;C:/Program Files (x86)/Nmap/nmap.exe&quot; -sT -Pn -n -p1-10000 -&#45;reason -oX out_lan_old3.xml 192.168.0.140 -->
+<nmaprun scanner="nmap" args="&quot;C:/Program Files (x86)/Nmap/nmap.exe&quot; -sT -Pn -n -p1-10000 -&#45;reason -oX out_lan_old3.xml 192.168.0.140" start="1796930620" startstr="Fri Dec 11 00:53:40 2026" version="7.80" xmloutputversion="1.04">
+<scaninfo type="connect" protocol="tcp" numservices="10000" services="1-10000"/>

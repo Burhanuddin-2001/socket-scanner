@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///C:/Program Files (x86)/Nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.80 scan initiated Fri Dec 11 12:48:48 2026 as: &quot;C:/Program Files (x86)/Nmap/nmap.exe&quot; -sT -Pn -n -p1-10000 -&#45;reason -oX out_old_lan4.xml 192.168.0.140 -->
+<nmaprun scanner="nmap" args="&quot;C:/Program Files (x86)/Nmap/nmap.exe&quot; -sT -Pn -n -p1-10000 -&#45;reason -oX out_old_lan4.xml 192.168.0.140" start="1796973528" startstr="Fri Dec 11 12:48:48 2026" version="7.80" xmloutputversion="1.04">
+<scaninfo type="connect" protocol="tcp" numservices="10000" services="1-10000"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1796973528" endtime="1796974342"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="192.168.0.140" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="filtered" count="9998">
+<extrareasons reason="no-responses" count="9998"/>
+</extraports>
+<port protocol="tcp" portid="2001"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="dc" method="table" conf="3"/></port>
+<port protocol="tcp" portid="7069"><state state="open" reason="syn-ack" reason_ttl="0"/></port>
+</ports>
+<times srtt="153" rttvar="295" to="100000"/>
+</host>
+<runstats><finished time="1796974342" timestr="Fri Dec 11 13:02:22 2026" elapsed="814.01" summary="Nmap done at Fri Dec 11 13:02:22 2026; 1 IP address (1 host up) scanned in 814.01 seconds" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

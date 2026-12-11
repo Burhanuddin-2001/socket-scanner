@@ -1,0 +1,5 @@
+scan_lan1 start=13:57:55 cpu_before=2.6% target=192.168.0.140 fast=y wall=0.90s peakMB=14.9 Summary: open=2 closed=9998 filtered=0 known_found=2/2 other_open=[]
+scan_lan2 start=13:58:02 cpu_before=4.1% target=192.168.0.140 fast=y wall=0.91s peakMB=15.0 Summary: open=2 closed=9998 filtered=0 known_found=2/2 other_open=[]
+scan_lan3 start=13:58:09 cpu_before=1.8% target=192.168.0.140 fast=y wall=0.89s peakMB=14.8 Summary: open=2 closed=9998 filtered=0 known_found=2/2 other_open=[]
+scan_lan4 start=13:58:16 cpu_before=11.9% target=192.168.0.140 fast=y wall=0.90s peakMB=14.7 Summary: open=2 closed=9998 filtered=0 known_found=2/2 other_open=[]
+scan_lan5 start=13:58:24 cpu_before=1.8% target=192.168.0.140 fast=y wall=0.92s peakMB=14.8 Summary: open=2 closed=9998 filtered=0 known_found=2/2 other_open=[]

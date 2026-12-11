@@ -1,0 +1,41 @@
+Commands for every number in the report. Each run record in runs.jsonl and experiments.jsonl
+also stores its exact child command in the field "cmd".
+
+Python for scans: C:\Users\<user>\AppData\Local\Python\pythoncore-3.14-64\python.exe (3.14.7)
+Python for harness, analysis and figures: py -3.12 (3.12.10, psutil 7.2.2, matplotlib 3.11.2)
+Scanner v1.0: socket-scanner\ at commit ed08d94 (unchanged)
+Scanner v1.1: socket-scanner-v1.1\ (branch v1.1 on local-repo, uncommitted at the time of the runs)
+Scanner v1.1 as pushed: github.com/Burhanuddin-2001/socket-scanner commit b989422 (same code as used in the runs)
+
+# Single checks (run in checks\)
+py -3.12 bugcheck.py                      > bugcheck_output.txt (python 3.12 part)
+py -3.14 bugcheck.py                      > bugcheck_output.txt (python 3.14 part; closed-port latency 2.02 s)
+py -3.14 backlog_test.py                  > backlog_test_output.txt
+py -3.14 unreachable_test.py 192.168.0.250 > unreachable_test_output.txt
+py -3.14 windows_retry_test.py            > windows_retry_test_output.txt (TCP_NOSYNRETRIES, TCP_MAXRTMS)
+py -3.14 conditional_accept_test.py       > conditional_accept_test_output.txt
+py -3.14 port137_test.py                  > port137_test_output.txt
+py -3.12 deadline_ties.py                 > deadline_ties_py312.json
+py -3.14 deadline_ties.py                 > deadline_ties_py314.json
+netsh int ipv4 show dynamicport tcp       > ephemeral_range.txt
+
+# LAN sweep (PowerShell), method line inside checks\lan_sweep.txt and checks\lan_sweep_2.txt
+
+# Benchmark and experiments (run in bench\); both skip runs that are already recorded
+bash queue_local.sh     (bench.py --phase local silent; experiments.py nosyn_local heaptie threads profile chunk pool chunksilent v11_py312 v11_local v11_silent mixed; deadline_ties)
+bash queue_lan.sh       (bench.py --phase lan; experiments.py nosyn_lan v11_lan) - only with the LAN PC awake
+
+# Analysis and figures (run in bench\; figures\ is not included in this folder)
+py -3.12 summarize.py       -> raw\runs.csv, raw\summary.csv, raw\summary.json
+py -3.12 analyze_extra.py   -> raw\extra_summary.json, figures\fig2_ablation.png, figures\fig2_ablation.pdf
+py -3.12 make_figures.py    -> figures\fig1_design.png, figures\fig1_design.pdf
+
+# Packet capture of refused connects (10 December 2026, elevated terminal, run in checks\)
+pktmon filter add closedport -i 192.168.0.140 -t TCP -p 80
+pktmon start --capture --comp nics --pkt-size 128 --file-name packet_capture.etl
+py -3.14 packet_capture_test.py 192.168.0.140 80   > packet_capture_test_output.txt
+pktmon stop
+pktmon etl2txt packet_capture.etl --out packet_capture.txt
+pktmon etl2pcap packet_capture.etl --out packet_capture.pcapng   (opens in Wireshark)
+py -3.14 packet_capture_analyze.py packet_capture.pcapng > packet_capture_analysis.txt
+pktmon filter remove

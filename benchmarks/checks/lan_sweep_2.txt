@@ -1,0 +1,7 @@
+LAN sweep 2026-12-09T23:47:27.8624099+05:30
+Method: 1 ICMP echo per host (1 s timeout), 192.168.0.2-254, skipped .1 (router) and .126 (this PC); then ARP table read.
+--- ping replies ---
+192.168.0.140 ping-reply 49ms
+--- ARP table ---
+192.168.0.140 mac=<lan-pc-mac> state=Reachable
+192.168.0.1 mac=<router-mac> state=Reachable

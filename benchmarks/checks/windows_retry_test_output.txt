@@ -1,0 +1,16 @@
+{"ip": "127.0.0.1", "option": null, "value": null, "setsockopt_error": null, "seconds": 2.027, "answered": true, "so_error": 10061}
+{"ip": "127.0.0.1", "option": null, "value": null, "setsockopt_error": null, "seconds": 2.02, "answered": true, "so_error": 10061}
+{"ip": "127.0.0.1", "option": null, "value": null, "setsockopt_error": null, "seconds": 2.029, "answered": true, "so_error": 10061}
+{"ip": "192.168.0.250", "option": null, "value": null, "setsockopt_error": null, "seconds": 21.03, "answered": true, "so_error": 10060}
+{"ip": "127.0.0.1", "option": 9, "value": 1, "setsockopt_error": null, "seconds": 0.001, "answered": true, "so_error": 10061}
+{"ip": "127.0.0.1", "option": 9, "value": 1, "setsockopt_error": null, "seconds": 0.001, "answered": true, "so_error": 10061}
+{"ip": "127.0.0.1", "option": 9, "value": 1, "setsockopt_error": null, "seconds": 0.0, "answered": true, "so_error": 10061}
+{"ip": "192.168.0.250", "option": 9, "value": 1, "setsockopt_error": null, "seconds": 21.045, "answered": true, "so_error": 10060}
+{"ip": "127.0.0.1", "option": 14, "value": 100, "setsockopt_error": null, "seconds": 0.512, "answered": true, "so_error": 10060}
+{"ip": "127.0.0.1", "option": 14, "value": 100, "setsockopt_error": null, "seconds": 0.504, "answered": true, "so_error": 10060}
+{"ip": "127.0.0.1", "option": 14, "value": 100, "setsockopt_error": null, "seconds": 0.505, "answered": true, "so_error": 10060}
+{"ip": "192.168.0.250", "option": 14, "value": 100, "setsockopt_error": null, "seconds": 0.102, "answered": true, "so_error": 10060}
+{"ip": "127.0.0.1", "option": 14, "value": 500, "setsockopt_error": null, "seconds": 0.509, "answered": true, "so_error": 10060}
+{"ip": "127.0.0.1", "option": 14, "value": 500, "setsockopt_error": null, "seconds": 0.51, "answered": true, "so_error": 10060}
+{"ip": "127.0.0.1", "option": 14, "value": 500, "setsockopt_error": null, "seconds": 0.512, "answered": true, "so_error": 10060}
+{"ip": "192.168.0.250", "option": 14, "value": 500, "setsockopt_error": null, "seconds": 0.515, "answered": true, "so_error": 10060}

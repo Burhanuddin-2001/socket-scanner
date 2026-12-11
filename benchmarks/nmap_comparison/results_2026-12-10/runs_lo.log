@@ -1,0 +1,5 @@
+t2 wall=449.5s peakMB=15.4 states={'open': 28, 'filtered': 9972} listener_found=25/25 other_open=[135, 445, 5040]
+t3 wall=453.6s peakMB=15.3 states={'open': 28, 'filtered': 9972} listener_found=25/25 other_open=[135, 445, 5040]
+t4 wall=455.0s peakMB=15.3 states={'open': 28, 'filtered': 9972} listener_found=25/25 other_open=[135, 445, 5040]
+t5 wall=447.7s peakMB=15.2 states={'open': 28, 'filtered': 9972} listener_found=25/25 other_open=[135, 445, 5040]
+t0 (run 1, printed to console) wall=451.0s peakMB=15.2 states={'open': 28, 'filtered': 9972} listener_found=25/25 other_open=[135, 445, 5040]

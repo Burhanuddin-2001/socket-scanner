@@ -1,0 +1,42 @@
+local port 61473: 5 SYN sent, 5 RST received, last packet at 2.038 s
+      0.000 s  out  SYN
+      0.003 s  in   ACKRST
+      0.511 s  out  SYN
+      0.514 s  in   ACKRST
+      1.028 s  out  SYN
+      1.030 s  in   ACKRST
+      1.531 s  out  SYN
+      1.535 s  in   ACKRST
+      2.035 s  out  SYN
+      2.038 s  in   ACKRST
+local port 61475: 5 SYN sent, 5 RST received, last packet at 2.030 s
+      0.000 s  out  SYN
+      0.001 s  in   ACKRST
+      0.514 s  out  SYN
+      0.516 s  in   ACKRST
+      1.017 s  out  SYN
+      1.019 s  in   ACKRST
+      1.522 s  out  SYN
+      1.524 s  in   ACKRST
+      2.027 s  out  SYN
+      2.030 s  in   ACKRST
+local port 61477: 5 SYN sent, 5 RST received, last packet at 2.017 s
+      0.000 s  out  SYN
+      0.001 s  in   ACKRST
+      0.503 s  out  SYN
+      0.506 s  in   ACKRST
+      1.006 s  out  SYN
+      1.008 s  in   ACKRST
+      1.511 s  out  SYN
+      1.513 s  in   ACKRST
+      2.016 s  out  SYN
+      2.017 s  in   ACKRST
+local port 61479: 1 SYN sent, 1 RST received, last packet at 0.006 s
+      0.000 s  out  SYN
+      0.006 s  in   ACKRST
+local port 61480: 1 SYN sent, 1 RST received, last packet at 0.002 s
+      0.000 s  out  SYN
+      0.002 s  in   ACKRST
+local port 61482: 1 SYN sent, 1 RST received, last packet at 0.002 s
+      0.000 s  out  SYN
+      0.002 s  in   ACKRST

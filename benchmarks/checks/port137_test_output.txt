@@ -1,0 +1,5 @@
+python 3.14.7, Windows-11-10.0.26300-SP0
+port=137 fast_refusal=False connect_ex=10035 SO_ERROR=10013 after 0.001 s
+port=137 fast_refusal=True connect_ex=10035 SO_ERROR=10013 after 0.000 s
+port=1 fast_refusal=False connect_ex=10035 SO_ERROR=10061 after 2.040 s
+port=1 fast_refusal=True connect_ex=10035 SO_ERROR=10061 after 0.002 s

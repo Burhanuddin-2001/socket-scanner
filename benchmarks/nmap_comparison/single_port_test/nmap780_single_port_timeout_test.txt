@@ -1,0 +1,29 @@
+# Nmap 7.80, closed port 1 on 127.0.0.1, run 2026-12-11 14:21:36 +0530
+Nmap version 7.80 ( https://nmap.org )
+
+## default timeout, attempt 1
+  rtt-timeouts: init 1000, min 100, max 10000
+1/tcp filtered tcpmux  no-response
+Nmap done: 1 IP address (1 host up) scanned in 2.08 seconds
+
+## default timeout, attempt 2
+  rtt-timeouts: init 1000, min 100, max 10000
+1/tcp filtered tcpmux  no-response
+Nmap done: 1 IP address (1 host up) scanned in 2.06 seconds
+
+## default timeout, attempt 3
+  rtt-timeouts: init 1000, min 100, max 10000
+1/tcp filtered tcpmux  no-response
+Nmap done: 1 IP address (1 host up) scanned in 2.05 seconds
+
+## --initial-rtt-timeout 5s --max-rtt-timeout 5s, attempt 1
+1/tcp closed tcpmux  conn-refused
+Nmap done: 1 IP address (1 host up) scanned in 2.08 seconds
+
+## --initial-rtt-timeout 5s --max-rtt-timeout 5s, attempt 2
+1/tcp closed tcpmux  conn-refused
+Nmap done: 1 IP address (1 host up) scanned in 2.09 seconds
+
+## --initial-rtt-timeout 5s --max-rtt-timeout 5s, attempt 3
+1/tcp closed tcpmux  conn-refused
+Nmap done: 1 IP address (1 host up) scanned in 2.10 seconds
